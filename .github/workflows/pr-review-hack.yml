@@ -50,7 +50,7 @@ jobs:
           echo "labels=${labels}" >> $GITHUB_OUTPUT
           echo "resource_url=${resource_url}" >> $GITHUB_OUTPUT
   call-pr-review-comment:
-    uses: bitnami/support/.github/workflows/pr-review-comment.yml@main
+    uses: bitnami/support/.github/workflows/pr-review-comment.yml@4d99d887d65e21b95a4d367b00aff61356e55abb # main
     needs: pr-info
     permissions:
       contents: read
