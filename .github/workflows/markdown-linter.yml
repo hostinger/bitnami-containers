@@ -12,7 +12,7 @@ on:
 permissions: {}
 jobs:
   markdown-linter:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     permissions:
       contents: read
     steps:
