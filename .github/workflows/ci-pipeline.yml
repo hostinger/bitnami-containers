@@ -13,7 +13,7 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
 jobs:
   get-containers:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     name: Get modified containers
     permissions:
       pull-requests: read
@@ -54,7 +54,7 @@ jobs:
             echo "dockerfiles=${dockerfiles_json}" >> $GITHUB_OUTPUT
           fi
   license-headers-linter:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     name: License Headers Linter
     permissions:
       contents: read
@@ -82,7 +82,7 @@ jobs:
         uses: apache/skywalking-eyes/header@a196742f472feaffafea537ce5a2a4c3c53a8de4 # v0.9.0
         if: ${{ steps.get-modified-files.outputs.result == 'success' }}
   vib-verify:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     needs: get-containers
     # Automatic PRs do not need to be re-tested in GitHub
     if: |
@@ -153,7 +153,7 @@ jobs:
           VIB_ENV_TAG: ${{ steps.get-container-metadata.outputs.tag }}
   verification-summary:
     # Ensure all containers passed the verification
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     name: Check Matrix Outcome
     permissions:
       statuses: write
@@ -202,7 +202,7 @@ jobs:
             }
             return state
   auto-pr-review:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     name: Reviewal for automated PRs
     permissions:
       pull-requests: write

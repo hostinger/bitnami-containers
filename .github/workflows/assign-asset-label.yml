@@ -11,7 +11,7 @@ permissions: {}
 jobs:
   assign-label:
     name: Assign label
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     permissions:
       pull-requests: write
     steps:

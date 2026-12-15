@@ -12,7 +12,7 @@ permissions: {}
 # This job won't trigger any additional event. All actions are performed with GITHUB_TOKEN
 jobs:
   stale:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     if: ${{ github.repository_owner == 'bitnami' }}
     permissions:
       issues: write
